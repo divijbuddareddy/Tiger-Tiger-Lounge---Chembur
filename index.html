@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tiger Tiger Lounge - Chembur</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Montserrat',sans-serif;
+
+    background:
+    linear-gradient(
+    135deg,
+    #050505,
+    #111111,
+    #050505);
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+
+    content:'';
+
+    position:fixed;
+
+    width:800px;
+    height:800px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,140,0,0.16),
+    transparent 70%);
+
+    top:-300px;
+    right:-300px;
+
+    filter:blur(80px);
+
+    z-index:-1;
+}
+
+body::after{
+
+    content:'';
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,215,0,0.08),
+    transparent 70%);
+
+    bottom:-250px;
+    left:-250px;
+
+    filter:blur(80px);
+
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+    position:fixed;
+    top:0;
+    width:100%;
+
+    padding:24px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,0,0,0.72);
+
+    backdrop-filter:blur(16px);
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.05);
+
+    z-index:999;
+}
+
+.logo{
+
+    font-size:42px;
+
+    font-family:'Bebas Neue',sans-serif;
+
+    letter-spacing:3px;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffb347,
+    #ffcc33,
+    #ffffff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.nav-links a:hover{
+    color:#ffb347;
+}
+
+/* HERO */
+
+.hero{
+
+    min-height:100vh;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:80px;
+
+    align-items:center;
+
+    padding:150px 8% 100px;
+}
+
+.hero-text h1{
+
+    font-size:120px;
+
+    line-height:0.9;
+
+    margin-bottom:30px;
+
+    font-family:'Bebas Neue',sans-serif;
+
+    letter-spacing:3px;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffffff,
+    #ffb347,
+    #ffcc33);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+
+    color:#d6d6d6;
+
+    line-height:2;
+
+    font-size:19px;
+
+    max-width:620px;
+}
+
+.hero-buttons{
+
+    margin-top:45px;
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-buttons a{
+
+    text-decoration:none;
+
+    padding:18px 42px;
+
+    border-radius:60px;
+
+    font-weight:700;
+
+    transition:0.4s;
+}
+
+.btn1{
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff8c00,
+    #ffcc33);
+
+    color:#111;
+
+    box-shadow:
+    0 18px 40px rgba(255,140,0,0.35);
+}
+
+.btn2{
+
+    background:
+    rgba(255,255,255,0.06);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    color:white;
+}
+
+.hero-buttons a:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.04);
+}
+
+.hero-image{
+
+    position:relative;
+}
+
+.hero-image img{
+
+    width:100%;
+    height:760px;
+
+    object-fit:cover;
+
+    border-radius:40px;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,0.45);
+}
+
+/* FLOAT CARD */
+
+.floating-card{
+
+    position:absolute;
+
+    bottom:30px;
+    left:-40px;
+
+    background:
+    rgba(0,0,0,0.75);
+
+    backdrop-filter:blur(16px);
+
+    padding:28px;
+
+    width:280px;
+
+    border-radius:30px;
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+}
+
+.floating-card h3{
+
+    font-size:34px;
+
+    margin-bottom:10px;
+
+    font-family:'Bebas Neue',sans-serif;
+
+    letter-spacing:2px;
+
+    color:#ffb347;
+}
+
+.floating-card p{
+
+    color:#dddddd;
+
+    line-height:1.7;
+}
+
+/* SECTION */
+
+section{
+    padding:120px 8%;
+}
+
+/* TITLE */
+
+.section-title{
+
+    text-align:center;
+
+    font-size:82px;
+
+    margin-bottom:90px;
+
+    font-family:'Bebas Neue',sans-serif;
+
+    letter-spacing:3px;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffffff,
+    #ffb347,
+    #ffcc33);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* MENU GRID */
+
+.menu-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(350px,1fr));
+
+    gap:45px;
+}
+
+/* MENU CARD */
+
+.menu-card{
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+
+    transition:0.5s;
+}
+
+.menu-card:hover{
+
+    transform:
+    translateY(-15px);
+
+    box-shadow:
+    0 25px 60px rgba(255,140,0,0.15);
+}
+
+.menu-card img{
+
+    width:100%;
+    height:270px;
+
+    object-fit:cover;
+}
+
+.card-content{
+
+    padding:35px;
+}
+
+.card-content h3{
+
+    font-size:38px;
+
+    margin-bottom:15px;
+
+    font-family:'Bebas Neue',sans-serif;
+
+    letter-spacing:2px;
+
+    color:#ffb347;
+}
+
+.card-content p{
+
+    color:#d6d6d6;
+
+    line-height:1.8;
+
+    margin-bottom:28px;
+}
+
+.menu-items{
+
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.item{
+
+    display:flex;
+    justify-content:space-between;
+
+    padding-bottom:14px;
+
+    border-bottom:
+    1px dashed rgba(255,255,255,0.08);
+
+    color:white;
+}
+
+/* EXPERIENCE */
+
+.experience{
+
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+
+    gap:70px;
+    align-items:center;
+}
+
+.experience img{
+
+    width:100%;
+
+    border-radius:35px;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,0.40);
+}
+
+.exp-content h2{
+
+    font-size:68px;
+
+    margin-bottom:25px;
+
+    font-family:'Bebas Neue',sans-serif;
+
+    letter-spacing:2px;
+
+    color:#ffb347;
+}
+
+.exp-content p{
+
+    color:#d6d6d6;
+
+    line-height:2;
+
+    font-size:18px;
+}
+
+/* CONTACT */
+
+.contact{
+
+    margin-top:100px;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border-radius:40px;
+
+    padding:80px;
+
+    backdrop-filter:blur(16px);
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+
+    text-align:center;
+}
+
+.contact h2{
+
+    font-size:62px;
+
+    margin-bottom:30px;
+
+    font-family:'Bebas Neue',sans-serif;
+
+    letter-spacing:2px;
+
+    color:#ffb347;
+}
+
+.contact p{
+
+    color:#dddddd;
+
+    line-height:2;
+
+    font-size:18px;
+
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#9f9f9f;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    width:82px;
+    height:82px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    135deg,
+    #25D366,
+    #128C7E);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:40px;
+
+    text-decoration:none;
+
+    z-index:999;
+
+    box-shadow:
+    0 15px 40px rgba(37,211,102,0.35);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .hero,
+    .experience{
+
+        grid-template-columns:1fr;
+    }
+
+    .hero-text h1{
+        font-size:78px;
+    }
+
+    .section-title{
+        font-size:58px;
+    }
+
+    .floating-card{
+        left:20px;
+    }
+}
+
+@media(max-width:700px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-text h1{
+        font-size:58px;
+    }
+
+    .menu-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact{
+        padding:40px 25px;
+    }
+
+    .floating-card{
+        position:relative;
+        width:100%;
+        left:0;
+        bottom:0;
+        margin-top:20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+TIGER TIGER
+</div>
+
+<div class="nav-links">
+
+<a href="#">Home</a>
+<a href="#menu">Menu</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+TIGER<br>
+TIGER
+</h1>
+
+<p>
+Luxury nightlife lounge with gourmet dining,
+signature cocktails and unforgettable party vibes.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn1">
+Explore Menu
+</a>
+
+<a href="tel:9112204080" class="btn2">
+Call Now
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600&auto=format&fit=crop&q=80">
+
+<div class="floating-card">
+
+<h3>
+Night Lounge
+</h3>
+
+<p>
+Premium lounge ambience with luxury dining and vibrant nightlife experience.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<h2 class="section-title">
+Signature Menu
+</h2>
+
+<div class="menu-grid">
+
+<!-- STARTERS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Starters</h3>
+
+<p>
+Premium roasted paneer starters and gourmet vegetarian appetizers
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Paneer Basil</span><span>₹420</span></div>
+<div class="item"><span>Lal Mirch Tikki</span><span>₹390</span></div>
+<div class="item"><span>Dahi Ki Kebab</span><span>₹410</span></div>
+<div class="item"><span>Corn Cheese Balls</span><span>₹380</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CHINESE -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Chinese</h3>
+
+<p>
+Asian flavors crafted with perfection
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Chinese Sizzler</span><span>₹580</span></div>
+<div class="item"><span>Veg Hakka Noodles</span><span>₹420</span></div>
+<div class="item"><span>Schezwan Rice</span><span>₹450</span></div>
+<div class="item"><span>Dragon Paneer</span><span>₹490</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PIZZA -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Pizzas</h3>
+
+<p>
+Stone baked gourmet pizzas
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Margherita Pizza</span><span>₹520</span></div>
+<div class="item"><span>Farmhouse Pizza</span><span>₹560</span></div>
+<div class="item"><span>Mexican Pizza</span><span>₹590</span></div>
+<div class="item"><span>Paneer Tikka Pizza</span><span>₹620</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MEXICAN -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Mexican</h3>
+
+<p>
+Loaded Mexican street style delights
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Loaded Nachos</span><span>₹420</span></div>
+<div class="item"><span>Cheese Quesadilla</span><span>₹490</span></div>
+<div class="item"><span>Mexican Rice Bowl</span><span>₹520</span></div>
+<div class="item"><span>Tacos</span><span>₹540</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIN COURSE -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Main Course</h3>
+
+<p>
+Luxury gourmet vegetarian mains
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Paneer Nizami</span><span>₹590</span></div>
+<div class="item"><span>Zafrani Soya Chaap</span><span>₹620</span></div>
+<div class="item"><span>Thai Curry</span><span>₹650</span></div>
+<div class="item"><span>Veg Sizzler</span><span>₹680</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DESSERTS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Desserts</h3>
+
+<p>
+Sweet endings crafted for lounge nights
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Chocolate Brownie</span><span>₹320</span></div>
+<div class="item"><span>Ice Cream Sundae</span><span>₹290</span></div>
+<div class="item"><span>Chocolate Lava Cake</span><span>₹360</span></div>
+<div class="item"><span>Cheesecake</span><span>₹380</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+<div class="experience">
+
+<img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600&auto=format&fit=crop&q=80">
+
+<div class="exp-content">
+
+<h2>
+Luxury Lounge Experience
+</h2>
+
+<p>
+Tiger Tiger Lounge combines nightlife energy,
+luxury dining, gourmet cuisine and premium ambience
+for unforgettable evenings.
+</p>
+
+</div>
+
+</div>
+
+<div class="contact" id="contact">
+
+<h2>
+Visit Tiger Tiger Lounge
+</h2>
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+5th Floor, Destination Building, 501,
+Ghatkopar - Mahul Rd,
+Brindavan Colony, Chembur West,
+Tilak Nagar, Chembur,
+Mumbai, Maharashtra 400089
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
+09112204080
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Tiger Tiger Lounge - Chembur • All Rights Reserved
+
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/919112204080"
+target="_blank">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+</body>
+
+</html>
